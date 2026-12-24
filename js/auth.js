@@ -1,22 +1,41 @@
-// Cada página tiene su propia contraseña independiente
+// Cada página tiene su propio reto (la primera letra de "correcta" debe coincidir con una opción)
 const ACCESOS = {
   papa: {
     nombre: "Papá",
-    clave: "clave-unica-papa",
     pagina: "papa.html",
     llaveSesion: "acceso_papa",
+    titulo: "Enciende la moto 🏍️",
+    pregunta: "¿Qué me decía usted cuando me daba plata cada fin de semana?",
+    opciones: [
+      "No se la gaste toda",
+      "Tenga, para que no esté pelado",
+      "Eso se lo descuento",
+    ],
+    correcta: "Tenga, para que no esté pelado",
+    error: "La moto no prendió 😅 Intente otra vez.",
+    exito: "¡Brum, brum! 🏍️",
   },
   mama: {
     nombre: "Mamá",
-    clave: "clave-unica-mama",
     pagina: "mama.html",
     llaveSesion: "acceso_mama",
+    titulo: "¿Cuál es mi Johan? 🍄",
+    pregunta: "¿Qué corte tenía su pequeñito?",
+    opciones: ["Cresta", "Corte de hongo", "Totalmente calvo"],
+    correcta: "Corte de hongo",
+    error: "¿Segura que usted es mi mamá? 🤨",
+    exito: "¡Esa sí es mi madrecita! 💗",
   },
   hermana: {
     nombre: "Hermana",
-    clave: "clave-unica-hermana",
     pagina: "hermana.html",
     llaveSesion: "acceso_hermana",
+    titulo: "El arma secreta 👟",
+    pregunta: "¿Con qué me pegas cuando te saco la rabia?",
+    opciones: ["Una almohada", "Un zapato", "El control remoto"],
+    correcta: "Un zapato",
+    error: "Acceso denegado, princesa 👑",
+    exito: "¡Auch! Sí eres tú 👑",
   },
 };
 
@@ -43,7 +62,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!formClave || !panelClave) return;
 
+  // Se ocultan el campo de contraseña y el botón "Entrar"
+  const estilo = document.createElement("style");
+  estilo.textContent = `
+    #form-clave .campo-clave, #form-clave .btn-entrar { display: none !important; }
+    .opciones-reto { display: grid; gap: 10px; margin-bottom: 14px; }
+    .opcion-reto { font: inherit; color: inherit; padding: 13px 16px; cursor: pointer;
+      background: rgba(255,255,255,.07); border: 1px solid var(--acento, #c98d5c); border-radius: 12px; }
+    .opcion-reto:hover, .opcion-reto:focus-visible { background: rgba(255,255,255,.18); }
+  `;
+  document.head.appendChild(estilo);
+
+  const opciones = document.createElement("div");
+  opciones.className = "opciones-reto";
+  formClave.prepend(opciones);
+
   let familiarSeleccionado = null;
+  let abriendo = false;
 
   botones.forEach((boton) => {
     boton.addEventListener("click", () => {
@@ -56,12 +91,28 @@ document.addEventListener("DOMContentLoaded", () => {
       limpiarTemas();
       document.body.classList.add(`tema-${familiarSeleccionado}`);
 
-      tituloClave.textContent = `Acceso para ${datos.nombre}`;
-      subtituloClave.textContent = `Escribe la contraseña para abrir la carta de ${datos.nombre}.`;
+      tituloClave.textContent = datos.titulo;
+      subtituloClave.textContent = datos.pregunta;
       mensajeError.textContent = "";
       inputClave.value = "";
+
+      opciones.textContent = "";
+      datos.opciones
+        .slice()
+        .sort(() => Math.random() - 0.5)
+        .forEach((texto) => {
+          const opcion = document.createElement("button");
+          opcion.type = "button";
+          opcion.className = "opcion-reto";
+          opcion.textContent = texto;
+          opcion.addEventListener("click", () => {
+            inputClave.value = texto;
+            formClave.requestSubmit();
+          });
+          opciones.appendChild(opcion);
+        });
+
       panelClave.classList.remove("oculto");
-      inputClave.focus();
     });
   });
 
@@ -78,22 +129,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   formClave.addEventListener("submit", (evento) => {
     evento.preventDefault();
-
-    if (!familiarSeleccionado) {
-      mensajeError.textContent = "Primero selecciona una opción del menú.";
-      return;
-    }
+    if (!familiarSeleccionado || abriendo) return;
 
     const datos = ACCESOS[familiarSeleccionado];
-    const claveIngresada = inputClave.value.trim();
 
-    if (claveIngresada === datos.clave) {
+    if (inputClave.value === datos.correcta) {
+      abriendo = true;
       sessionStorage.setItem(datos.llaveSesion, "true");
-      mensajeError.textContent = "";
-      window.location.href = datos.pagina;
+      mensajeError.textContent = datos.exito;
+      setTimeout(() => {
+        abriendo = false;
+        window.location.href = datos.pagina;
+      }, 1200);
     } else {
-      mensajeError.textContent = `Contraseña incorrecta para ${datos.nombre}.`;
-      inputClave.select();
+      mensajeError.textContent = datos.error;
     }
   });
 });
