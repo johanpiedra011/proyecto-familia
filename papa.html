@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a2329" />
+    <title>Para Papá</title>
+
+    <!-- Si no hay permiso, vuelve al menú antes de mostrar nada -->
+    <script>
+      try {
+        if (!sessionStorage.getItem("acceso_papa")) {
+          location.replace("index.html");
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/estilos.css" />
+    <noscript>
+      <style>
+        body.carta-cerrada .contenedor-carta {
+          visibility: visible;
+        }
+        body.carta-cerrada {
+          overflow: auto;
+        }
+        #apertura {
+          display: none;
+        }
+      </style>
+    </noscript>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .tema-papa .texto-carta p {
+        font-family: "Lora", Georgia, serif;
+        font-size: clamp(1.05rem, 2.6vw, 1.15rem);
+        line-height: 1.95;
+        color: #f1e7da;
+        text-align: left;
+        margin: 0 0 1.4em;
+      }
+      .tema-papa .texto-carta p:first-child::first-letter {
+        float: left;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 3.7em;
+        line-height: 0.9;
+        padding: 0.06em 0.12em 0 0;
+        color: #e9b384;
+      }
+      .tema-papa .texto-carta .frase {
+        font-weight: 500;
+        color: #f3cfa6;
+      }
+      .tema-papa .texto-carta .cierre {
+        font-style: italic;
+        text-align: center;
+        color: #f3cfa6;
+        margin: 2.4em auto 1em;
+        max-width: 30em;
+      }
+      .tema-papa .texto-carta .cierre::before {
+        content: "\2766";
+        display: block;
+        font-style: normal;
+        font-size: 1.5rem;
+        color: #c98d5c;
+        margin-bottom: 0.6em;
+      }
+    </style>
+  </head>
+  <body class="tema-papa carta-cerrada">
+    <!-- Pantalla de apertura: el toque en el sello da el permiso para que suene la música -->
+    <div id="apertura" class="apertura">
+      <span class="apertura-etiqueta">Carta especial</span>
+      <p class="apertura-titulo">Tienes una carta</p>
+
+      <button
+        type="button"
+        id="btn-sello"
+        class="btn-sello"
+        aria-label="Abrir carta"
+      >
+        <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="cera" cx="38%" cy="32%" r="75%">
+              <stop offset="0" stop-color="#e9b384" />
+              <stop offset=".55" stop-color="#c98d5c" />
+              <stop offset="1" stop-color="#8a5430" />
+            </radialGradient>
+            <filter
+              id="borde-cera"
+              x="-10%"
+              y="-10%"
+              width="120%"
+              height="120%"
+            >
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency=".05"
+                numOctaves="2"
+                seed="4"
+                result="r"
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="r"
+                scale="7"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+            <clipPath id="corte-izq">
+              <polygon
+                points="0,0 60,0 55,18 65,38 54,58 66,78 56,98 62,120 0,120"
+              />
+            </clipPath>
+            <clipPath id="corte-der">
+              <polygon
+                points="120,0 60,0 55,18 65,38 54,58 66,78 56,98 62,120 120,120"
+              />
+            </clipPath>
+            <g id="lacre">
+              <g filter="url(#borde-cera)">
+                <circle cx="60" cy="60" r="50" fill="url(#cera)" />
+              </g>
+              <circle
+                cx="60"
+                cy="60"
+                r="37"
+                fill="none"
+                stroke="#6f4224"
+                stroke-opacity=".55"
+                stroke-width="2"
+              />
+              <circle
+                cx="60"
+                cy="60"
+                r="35"
+                fill="none"
+                stroke="#f3cfa6"
+                stroke-opacity=".45"
+                stroke-width="1"
+              />
+              <path
+                d="M60 38 L78 60 L60 82 L42 60 Z"
+                fill="#8f5a33"
+                stroke="#f3cfa6"
+                stroke-opacity=".5"
+              />
+              <path
+                d="M60 46 L70 60 L60 74 L50 60 Z"
+                fill="none"
+                stroke="#f3cfa6"
+                stroke-opacity=".35"
+              />
+            </g>
+          </defs>
+          <g class="mitad izq">
+            <use href="#lacre" clip-path="url(#corte-izq)" />
+          </g>
+          <g class="mitad der">
+            <use href="#lacre" clip-path="url(#corte-der)" />
+          </g>
+        </svg>
+      </button>
+
+      <p class="apertura-pista">Toca el sello para abrir tu carta</p>
+    </div>
+
+    <!-- Barra de progreso de lectura -->
+    <div id="progreso-lectura" class="progreso-lectura" aria-hidden="true">
+      <span></span>
+    </div>
+
+    <!-- Luz cálida inferior -->
+    <div class="luz-fondo" aria-hidden="true"></div>
+
+    <main class="contenedor-carta">
+      <a href="index.html" class="enlace-volver">← Volver al menú</a>
+
+      <article class="tarjeta-carta">
+        <span class="etiqueta">Carta especial</span>
+        <h1>Para mi papá</h1>
+        <div class="divisor" aria-hidden="true"><span></span></div>
+        <p class="saludo">Hola, papá,</p>
+
+        <!-- AQUÍ VA EL TEXTO DE LA CARTA DE PAPÁ -->
+        <div class="texto-carta">
+          <p>
+            Hola padre, se que no suelo demostrar mucho cariño en persona, pero
+            no es por nada malo, solo que se siente como algo rarito jajaja,
+            pero bueno pa, el motivo de esta carta es poder expresar lo que no
+            soy capaz de decirte en persona.
+          </p>
+          <p>
+            Pa, primero que todo, le agradezco de corazón el hecho de ser la
+            persona que es, gracias por ser el mejor papá que alguien puede
+            tener, el mejor esposo, el mejor hermano, el mejor amigo, gracias
+            por ser usted… Gracias por hacer una dupla maravillosa con mi mamá,
+            gracias a usted, Camila y yo, somos lo que somos hoy en día.
+          </p>
+          <p>
+            Pa, cuando estaba un poco mas pequeño, no entendía algunas cosas,
+            para mí era fácil pedir y pedir, ahora que ya estoy un poco mas
+            grande, y se que todo cuesta, que los sacrificios que usted hizo
+            cuando yo era un bebe, no fue por compromiso, sino por amor, las
+            veces que usted dejo de comprarse cosas para usted, porque siempre
+            era para Johan, ahora que soy un poco mas consciente de la realidad
+            de la vida, se lo agradezco de corazón papá.
+          </p>
+          <p>
+            Nunca se me va a olvidar ciertos consejos que usted me dio desde
+            pequeño, algunos buenos y otros un poco malos jajaja, pero nunca se
+            me va a olvidar la vez que usted se sentó conmigo y me dijo que
+            cuando estuviera en un grupo de personas, nunca hiciera quedar mal a
+            otra persona por hacer reír a las otras, que en vez de eso, yo mismo
+            me comparara con un loquito y dijera algo como:
+            <em class="frase">“Uy, yo me parezco a ese loco”</em>, pa, simples
+            frases como esas, pueden cambiar muchas cosas, y créame a pesar de
+            que eso fue hace muchos años, aun lo tengo presente, aun aplico eso
+            en mi día a día, y aparte de eso, usted me enseño muchísimas cosas
+            más, como por ejemplo, desde pequeño me enseño a querer las motos, a
+            tenerle gusto a las motos.
+          </p>
+          <p>
+            Sabe que otra cosa tengo presente todos los días pa, cuando yo aun
+            estaba en el colegio, y usted sin la obligación de hacerlo, pero lo
+            hacia por que le nacía, era cuando me daba cincuenta mil pesos cada
+            fin de semana, y usted me decía:
+            <em class="frase">“tenga, para que no este pelado”</em>, pa, simples
+            hechos como esos, son lo que marcan la diferencia, y gracias a
+            usted, soy el hombre que soy hoy en día, no tengo vicios, me gusta
+            trabajar, me gusta estudiar, creo que no soy tan mala persona, y
+            todo eso es gracias a usted papá, gracias por ser mi ejemplo a
+            seguir, gracias por ser mi héroe pa.
+          </p>
+          <p>
+            Y listo pa, no me quiero alargar mucho, pero pa, de corazón, te doy
+            las gracias por todos los sacrificios que hiciste en algún momento
+            de tu vida y yo no me di cuenta, usted junto a mi mamá, son las
+            únicas personas que me han visto desde el primer día, ustedes me
+            vieron caer, fallar, estar en mis peores momentos y sin embargo, al
+            amor que recibí de ustedes siempre fue el mismo.
+          </p>
+          <p>
+            Ahora que soy un poco mas consciente de algunas cosas, se que muchas
+            veces renunciaste a lo que usted quería, con el fin de que a mi
+            hermana y a mí, no nos hiciera falta nada, no siempre te lo digo pa,
+            pero ahora que estoy un poco mas grande, se que todo lo que hiciste
+            fue sin esperar nada a cambio, y gracias a eso, todo lo que tengo
+            hoy en día es gracias a usted pa.
+          </p>
+          <p class="cierre">
+            Con cariño, Su primer hijo, el hijo que mas los ama en este mundo…..
+          </p>
+        </div>
+
+        <p class="despedida">Con cariño,</p>
+        <div class="firma" role="img" aria-label="Tu hijo">
+          <span class="firma-texto" aria-hidden="true">Tu hijo</span>
+          <svg
+            class="firma-trazo"
+            viewBox="0 0 200 16"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              pathLength="1"
+              d="M3 10 C 40 2, 70 15, 110 8 S 170 3, 197 9"
+            />
+          </svg>
+        </div>
+      </article>
+
+      <button
+        type="button"
+        id="btn-musica"
+        class="btn-musica"
+        aria-label="Reproducir música"
+        aria-pressed="false"
+        title="Música"
+      >
+        <span class="ecualizador"><i></i><i></i><i></i><i></i></span>
+      </button>
+
+      <audio
+        id="musica-fondo"
+        src="audio/cancion-papa.mp3"
+        loop
+        preload="auto"
+      ></audio>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+      protegerCarta("acceso_papa");
+    </script>
+    <script src="js/carta.js"></script>
+  </body>
+</html>

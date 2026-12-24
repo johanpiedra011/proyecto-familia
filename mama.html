@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2a0f1f" />
+    <title>Para Mamá</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,500&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body.tema-mama {
+        margin: 0;
+        min-height: 100vh;
+        padding: 32px 16px 110px;
+        font-family: "Lora", Georgia, serif;
+        color: #4a2b36;
+        background: radial-gradient(
+            circle at 50% 0%,
+            #6b2748 0%,
+            #35132a 45%,
+            #1b0914 100%
+          )
+          fixed;
+      }
+      .contenedor-carta {
+        position: relative;
+        z-index: 1;
+        max-width: 740px;
+        margin: 0 auto;
+      }
+      .enlace-volver {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #f6cdd6;
+        text-decoration: none;
+      }
+      .tarjeta-carta {
+        position: relative;
+        padding: clamp(32px, 7vw, 68px) clamp(24px, 7vw, 72px);
+        background: linear-gradient(160deg, #fffaf4, #fbeae6);
+        border-radius: 22px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      }
+      .tarjeta-carta::before {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border: 1px solid #d9a066;
+        border-radius: 14px;
+        pointer-events: none;
+      }
+      .etiqueta {
+        display: block;
+        text-align: center;
+        font-size: 0.75rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: #b4546c;
+      }
+      h1 {
+        margin: 0.35em 0 0;
+        text-align: center;
+        font:
+          600 clamp(2.2rem, 8vw, 3.4rem)/1.2 "Playfair Display",
+          Georgia,
+          serif;
+        color: #7a2545;
+      }
+      h1::after {
+        content: "\2767";
+        display: block;
+        font-size: 1.4rem;
+        color: #d9a066;
+        margin: 0.5em 0;
+      }
+      .saludo {
+        font:
+          700 2rem "Dancing Script",
+          cursive;
+        color: #a93e5e;
+      }
+      .texto-carta p {
+        font-size: clamp(1.02rem, 2.6vw, 1.13rem);
+        line-height: 1.95;
+        margin: 0 0 1.4em;
+      }
+      .texto-carta p:first-child::first-letter {
+        float: left;
+        font:
+          600 3.7em/0.9 "Playfair Display",
+          Georgia,
+          serif;
+        padding: 0.06em 0.12em 0 0;
+        color: #a93e5e;
+      }
+      .frase {
+        color: #a93e5e;
+        font-weight: 500;
+      }
+      .texto-carta .cierre {
+        margin-top: 2.2em;
+        text-align: center;
+        font:
+          italic 600 1.25rem/1.8 "Playfair Display",
+          Georgia,
+          serif;
+        color: #7a2545;
+      }
+      .texto-carta .cierre::before {
+        content: "\2665";
+        display: block;
+        color: #c95b78;
+        margin-bottom: 0.4em;
+      }
+      .despedida {
+        text-align: right;
+        font:
+          700 1.8rem/1.4 "Dancing Script",
+          cursive;
+        color: #a93e5e;
+        margin-bottom: 0;
+      }
+      .apertura {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+        color: #fbe4e8;
+        background: radial-gradient(circle, #6b2748, #1b0914 75%);
+        transition:
+          opacity 0.8s,
+          visibility 0.8s;
+      }
+      .apertura.fuera {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .apertura h2 {
+        font:
+          italic 600 2.4rem "Playfair Display",
+          Georgia,
+          serif;
+        margin: 0 0 30px;
+      }
+      .sello {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        border: 3px double #ffd9c2;
+        cursor: pointer;
+        font-size: 3.4rem;
+        color: #ffe3d3;
+        background: radial-gradient(
+          circle at 35% 30%,
+          #e8899f,
+          #a93e5e 60%,
+          #6e1f3c
+        );
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+        animation: latido 1.8s ease-in-out infinite;
+      }
+      .btn-musica {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 5;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 1px solid #ffd9c2;
+        background: #a93e5e;
+        color: #fff;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+      .btn-musica[aria-pressed="false"] {
+        opacity: 0.65;
+      }
+      .petalo {
+        position: fixed;
+        top: -20px;
+        z-index: 0;
+        width: 14px;
+        height: 14px;
+        border-radius: 14px 0;
+        background: #f0a0b4;
+        opacity: 0.55;
+        pointer-events: none;
+        animation: caer linear infinite;
+      }
+      @keyframes caer {
+        to {
+          transform: translate(60px, 110vh) rotate(420deg);
+        }
+      }
+      @keyframes latido {
+        50% {
+          transform: scale(1.07);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .petalo {
+          display: none;
+        }
+        .sello {
+          animation: none;
+        }
+      }
+    </style>
+    <noscript
+      ><style>
+        .apertura {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="tema-mama">
+    <div id="apertura" class="apertura">
+      <h2>Tienes una carta</h2>
+      <button
+        type="button"
+        id="btn-sello"
+        class="sello"
+        aria-label="Abrir carta"
+      >
+        &#9829;
+      </button>
+      <p>Toca el sello para abrir tu carta</p>
+    </div>
+    <main class="contenedor-carta">
+      <a href="index.html" class="enlace-volver">← Volver al menú</a>
+
+      <article class="tarjeta-carta">
+        <span class="etiqueta">Carta especial</span>
+        <h1>Para mi mamá</h1>
+        <p class="saludo">Hola, mamá,</p>
+
+        <!-- AQUÍ VA EL TEXTO DE LA CARTA DE MAMÁ -->
+        <div class="texto-carta">
+          <p>
+            Hola, madrecita. Ya sabes que a mí me cuesta un poquito ponerme
+            cursi en persona, me da pena y me pongo un poco nervioso jajaja,
+            pero bueno ma, aquí vamos…
+          </p>
+          <p>
+            Madrecita, sé que a veces me gana la rutina, el cansancio y la prisa
+            del día a día, y se me escapan los
+            <em class="frase">"gracias"</em> o los abrazos largos que de verdad
+            mereces, pero ma, lo que si le puedo jurar, es que cada abrazo y
+            cada vez que me pongo a molestarla, no es el Johan de ahora, es el
+            Johan de 5 años que le agradece por ser la mujer que fue y que es
+            con él, cada vez que yo la abrace ma, cada vez que le pido un besito
+            en la mejilla, es ese pequeñito con corte de hongo, es ese niño que
+            todos los días le agradece a Dios por haberle premiado con una mamá
+            como usted.
+          </p>
+          <p>
+            Ma, quizás para el mundo eres una mamá más, pero para mí eres mi
+            vida entera y mi refugio. Gracias por ese radar misterioso que
+            tienes para saber cuándo estoy cansado, cuándo algo me preocupa o
+            dónde quedó exactamente lo que juraba que había dejado bien
+            guardado. Me río a veces de tus clásicos de mamá, de algunas bobadas
+            que dices, cosas que no tienen sentido, pero si tienen un propósito,
+            y cada vez que lo haces, cumples con ese propósito, ese propósito de
+            sacarnos una sonrisa a todos los de la casa, ay madrecita… en serio:
+            qué suerte tenerte.
+          </p>
+          <p>
+            Hoy, intentando crecer, entiendo mucho mejor lo que antes no veía:
+            que detrás de cada comida, cada regaño y cada noche sin dormir había
+            amor, miedo por mí y un tiempo que pudiste haber usado para ti. Tu
+            amor nunca buscó ser perfecto, sino real: con sus días duros, sí,
+            pero lleno de entrega y de fuerza.
+          </p>
+          <p>
+            Quiero pedirte perdón de verdad por las veces que no supe valorar tu
+            amor, por mis palabras dichas sin pensar, por hacerte sentir que no
+            te necesitaba y por las preocupaciones que te he dado. Gracias por
+            no soltarme cuando me alejé, por creer en mí incluso cuando yo
+            dudaba de mí mismo y por seguir ahí cuando todos se van, gracias por
+            ser esa persona que me levanta cuando estoy en mis peores momentos,
+            gracias por ser esa persona que me vuelve a enfocar cuando me estoy
+            saliendo de mis objetivos, gracias por ser el pilar de mi vida,
+            gracias, por ser la mejor mamá, gracias por ser la mejor esposa,
+            gracias por ser la mejor hija, la mejor amiga, la mejor tia,
+            gracias…por ser usted ma.
+          </p>
+          <p>
+            Antes tenías miedo de verme crecer, y ahora soy yo quien siente ese
+            nudo al ver que el tiempo también pasa para ti, que tus manos se
+            cansan y que tú también necesitas que alguien te cuide. No quiero
+            solamente que sigas estando para mí; quiero ser yo quien te cuide,
+            te respalde y te dé un respiro, porque cada día trato de ser mejor
+            para que todo lo que has hecho valga la pena.
+          </p>
+          <p>
+            Gracias por darnos un hogar lleno de amor, por ser el corazón de
+            nuestra familia y por cuidarnos tan bien a mí y a mi hermana Iara.
+            No importa cuánto crezcamos, siempre vamos a valorar todo lo que
+            haces por los dos y el ejemplo tan bonito que nos das junto a mi
+            papá. Nunca olvides que te amo con toda el alma, hoy y siempre. Se
+            qué no soy tu hijo favorito, pero madre, papito Dios sabe que soy la
+            persona que más la ama en este mundo.
+          </p>
+          <p class="cierre">
+            Att: Tu primer hijo, el hijo que mas te ama madrecita.
+          </p>
+        </div>
+
+        <p class="despedida">Con mucho amor,<br />Tu hijo</p>
+      </article>
+
+      <audio id="musica-fondo" src="audio/cancion-mama.mp3" loop></audio>
+      <button
+        type="button"
+        id="btn-musica"
+        class="btn-musica"
+        aria-label="Música"
+        aria-pressed="false"
+      >
+        &#9835;
+      </button>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+      protegerCarta("acceso_mama");
+    </script>
+    <script>
+      const audio = document.getElementById("musica-fondo");
+      const boton = document.getElementById("btn-musica");
+      audio.onplay = () => boton.setAttribute("aria-pressed", "true");
+      audio.onpause = () => boton.setAttribute("aria-pressed", "false");
+      const sonar = () => audio.play().catch(() => {});
+      document.getElementById("btn-sello").onclick = () => {
+        document.getElementById("apertura").classList.add("fuera");
+        sonar();
+      };
+      boton.onclick = () => (audio.paused ? sonar() : audio.pause());
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement("span");
+        p.className = "petalo";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDuration = 9 + Math.random() * 10 + "s";
+        p.style.animationDelay = -Math.random() * 15 + "s";
+        document.body.appendChild(p);
+      }
+    </script>
+  </body>
+</html>

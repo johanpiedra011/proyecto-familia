@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ff9ecb" />
+    <title>Para mi hermana</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;0,500;1,500&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body.tema-hermana {
+        margin: 0;
+        min-height: 100vh;
+        padding: 32px 16px 120px;
+        overflow-x: hidden;
+        font-family: "Lora", Georgia, serif;
+        color: #6b2a4f;
+        background: radial-gradient(
+            ellipse at 50% 0%,
+            #ffe3f1 0%,
+            #ffb6d9 50%,
+            #d9a7f0 100%
+          )
+          fixed;
+      }
+      #cielo span {
+        position: fixed;
+        z-index: 0;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 8px 2px #fff;
+        pointer-events: none;
+        animation: titilar ease-in-out infinite alternate;
+      }
+      .luna {
+        position: fixed;
+        top: 6vh;
+        right: 7vw;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        box-shadow: -18px 12px 0 0 #fff;
+        transform: rotate(-12deg);
+        filter: drop-shadow(0 0 18px #fff);
+        pointer-events: none;
+      }
+      .contenedor-carta {
+        position: relative;
+        z-index: 1;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .enlace-volver {
+        display: inline-block;
+        margin-bottom: 24px;
+        color: #8a2463;
+        text-decoration: none;
+      }
+      .tarjeta-carta {
+        padding: clamp(32px, 7vw, 64px) clamp(22px, 7vw, 68px);
+        border-radius: 200px 200px 24px 24px;
+        border: 3px double #e8b04b;
+        background: rgba(255, 249, 252, 0.93);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 0 60px rgba(214, 51, 132, 0.35);
+      }
+      .tarjeta-carta::before {
+        content: "\265B";
+        display: block;
+        text-align: center;
+        font-size: 3.4rem;
+        color: #e8a93a;
+        text-shadow: 0 0 18px #ffd97a;
+      }
+      .etiqueta {
+        display: block;
+        text-align: center;
+        font-size: 0.72rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: #a65bb5;
+      }
+      h1 {
+        text-align: center;
+        margin: 0.3em 0 0.2em;
+        font:
+          600 clamp(2.1rem, 8vw, 3.2rem)/1.2 "Playfair Display",
+          Georgia,
+          serif;
+        color: #d63384;
+      }
+      h1::after {
+        content: "\2726  \2727  \2726";
+        white-space: pre;
+        display: block;
+        font-size: 1rem;
+        color: #c77ddb;
+        margin: 0.8em 0;
+      }
+      .saludo {
+        font:
+          700 2.1rem "Dancing Script",
+          cursive;
+        color: #c2257a;
+      }
+      .texto-carta p {
+        font-size: clamp(1.02rem, 2.6vw, 1.13rem);
+        line-height: 1.95;
+        margin: 0 0 1.5em;
+      }
+      .texto-carta p:first-child::first-letter {
+        float: left;
+        font:
+          600 3.7em/0.9 "Playfair Display",
+          Georgia,
+          serif;
+        padding: 0.06em 0.12em 0 0;
+        color: #d63384;
+      }
+      .frase {
+        color: #c2257a;
+        font-weight: 500;
+      }
+      .texto-carta .promesa {
+        text-align: center;
+        padding: 1.2em 1em;
+        font:
+          italic 600 1.3rem/1.8 "Playfair Display",
+          Georgia,
+          serif;
+        color: #c2257a;
+        background: #ffe6f2;
+        border-radius: 18px;
+      }
+      .texto-carta .cierre {
+        text-align: center;
+        font-style: italic;
+        color: #9b3f8f;
+        margin-top: 2em;
+      }
+      .texto-carta .cierre::before {
+        content: "\2665";
+        display: block;
+        font-size: 1.6rem;
+        font-style: normal;
+      }
+      .despedida {
+        text-align: right;
+        font:
+          700 1.9rem/1.4 "Dancing Script",
+          cursive;
+        color: #d63384;
+        margin-bottom: 0;
+      }
+      .oculto {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      .texto-carta p {
+        transition:
+          opacity 0.9s,
+          transform 0.9s;
+      }
+      .apertura {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+        background: radial-gradient(circle, #fff0f7, #ffa9d3 75%);
+        transition:
+          opacity 0.9s,
+          transform 0.9s,
+          visibility 0.9s;
+      }
+      .apertura.fuera {
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(1.25);
+      }
+      .apertura h2 {
+        font:
+          italic 600 2.3rem "Playfair Display",
+          Georgia,
+          serif;
+        color: #b51d70;
+        margin: 0 0 34px;
+      }
+      .sello {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        border: 3px double #fff1c9;
+        cursor: pointer;
+        font-size: 4rem;
+        color: #4a2b08;
+        background: radial-gradient(
+          circle at 35% 30%,
+          #fff0bd,
+          #f0bd57 60%,
+          #b07d22
+        );
+        box-shadow: 0 0 45px rgba(255, 207, 107, 0.7);
+        animation: flotar 2.4s ease-in-out infinite;
+      }
+      .btn-musica {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 5;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        background: #d63384;
+        color: #fff;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+      .btn-musica[aria-pressed="false"] {
+        opacity: 0.65;
+      }
+      .chispa {
+        position: fixed;
+        z-index: 20;
+        color: #e0368c;
+        pointer-events: none;
+        animation: volar 1s ease-out forwards;
+      }
+      @keyframes titilar {
+        from {
+          opacity: 0.15;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes flotar {
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      @keyframes volar {
+        to {
+          opacity: 0;
+          transform: translate(var(--x), var(--y)) scale(0.4) rotate(180deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+        .chispa {
+          display: none;
+        }
+      }
+    </style>
+    <noscript
+      ><style>
+        .apertura {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="tema-hermana">
+    <div id="cielo" aria-hidden="true"></div>
+    <div class="luna" aria-hidden="true"></div>
+    <div id="apertura" class="apertura">
+      <h2>Tienes una carta</h2>
+      <button
+        type="button"
+        id="btn-sello"
+        class="sello"
+        aria-label="Abrir carta"
+      >
+        &#9819;
+      </button>
+      <p>Toca la corona para abrir tu carta</p>
+    </div>
+    <main class="contenedor-carta">
+      <a href="index.html" class="enlace-volver">← Volver al menú</a>
+
+      <article class="tarjeta-carta">
+        <span class="etiqueta">Carta especial</span>
+        <h1>Para mi hermana</h1>
+        <p class="saludo">Hola, hermana,</p>
+
+        <!-- AQUÍ VA EL TEXTO DE LA CARTA DE TU HERMANA -->
+        <div class="texto-carta">
+          <p>
+            Iara: Hola Iara, lo más probable es que no este a tu lado cuando
+            leas esta carta, pero me imagino la expresión que debes de estar
+            haciendo en estos momentos, no sé si será con una sonrisa un poco
+            “burlona” o no sé si tendrás una expresión un poco mas seria, cosa
+            que no creo. Iara, no se cuando fue la ultima vez que le hice algo
+            como esto, no se cuando fue la ultima vez que trate de expresar en
+            un pedazo de papel, todo lo que en el fondo de mí, anhela decirle,
+            pero no soy capaz de hacerlo en persona.
+          </p>
+          <p>
+            No soy muy bueno para estas cosas, pero quería escribirte, porque
+            uno a veces da por hecho que el otro ya sabe lo que siente, y
+            prefiero decírtelo. Y mejor por escrito, para que lo puedas leer
+            otra vez cuando te haga falta.
+          </p>
+          <p>
+            Estoy muy orgulloso de ti, hermanita. En serio. Y no es solo por lo
+            que haces, es por cómo eres. Por tu forma de ser, por ese corazón
+            que tienes y por la persona en la que te estás convirtiendo. Tienes
+            apenas 14 años y en la iglesia ya hay niños que te miran y quieren
+            hacer las cosas como tú. A lo mejor ni te has dado cuenta. Y eso es
+            lo más bonito, que no lo haces por aparentar, te sale así. Se te
+            nota en los detalles, en cómo hablas y en cómo tratas a la gente.
+          </p>
+          <p>
+            A veces me dices cosas y yo me quedo pensando:
+            <em class="frase">"¿En qué momento creció tanto esta niña?"</em>.
+            Piensas de una forma muy madura, y me encanta. Ojalá nunca dejes de
+            preguntar, de aprender y de confiar en lo que tienes por dentro.
+            Pero tampoco te afanes por ser grande. Ríete, haz tus bobadas, sueña
+            en grande, disfruta.
+          </p>
+          <p>
+            Y no creas que porque otros te ven como ejemplo tienes que hacer
+            todo bien. Te vas a equivocar, como todos, y no pasa nada. También
+            puedes tener dudas, estar triste o no saber qué hacer. Yo no te voy
+            a querer ni un poquito menos.
+          </p>
+          <p>
+            Vas a vivir cosas muy felices y otras que no van a ser tan fáciles,
+            y en todas quiero estar. Si algún día estás triste, si tienes un
+            problema, si la embarraste y te da miedo contarlo, o si solo quieres
+            hablar de cualquier cosa, búscame. A la hora que sea. Para celebrar,
+            para pedirme un consejo, para desahogarte o para quedarnos callados
+            un rato. Puede que primero te moleste un poco, porque para eso soy
+            tu hermano, pero ahí voy a estar.
+          </p>
+          <p class="promesa">
+            Y que no se te olvide nunca: nadie en este mundo te ama más que yo.
+            Nadie. Siempre, siempre seré esa persona que le pide a Dios que la
+            cuide donde sea que este, siempre seré esa persona que cuando llega
+            a la casa, lo primero que quiere hacer es joderle la vida, que lo
+            único que quiere es sacarle la rabia, y que lo único que espero es
+            que usted me pegue con un zapato o quizás hasta un puño, pero Iara,
+            en esos momentos soy la persona mas feliz de este mundo.
+          </p>
+          <p>
+            Y sí, soy consciente de que vas a crecer, de que vas a hacer tu
+            vida, y vas a ser una gran mujer y seguramente un día te va a dar
+            pena que te diga así, pero lo siento mucho: para mí vas a ser toda
+            la vida la <em class="frase">princesa de la casa</em>, para mí
+            siempre serás la <em class="frase">niña de mis ojos</em>, la niña
+            que, en algún momento de mi vida, cargue en mis brazos, niña por la
+            cual, en algún momento de mi vida, le pedí tanto a Dios.
+          </p>
+          <p>
+            Gracias por ser mi hermana, gracias por ayudarme a ser una mejor
+            persona Iara.
+          </p>
+          <p class="cierre">
+            Att: La persona que mas la ama en este mundo. La persona que daría
+            su vida por usted.
+          </p>
+        </div>
+
+        <p class="despedida">Con cariño,<br />Tu hermano</p>
+      </article>
+
+      <audio id="musica-fondo" src="audio/cancion-hermana.mp3" loop></audio>
+      <button
+        type="button"
+        id="btn-musica"
+        class="btn-musica"
+        aria-label="Música"
+        aria-pressed="false"
+      >
+        &#9835;
+      </button>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+      protegerCarta("acceso_hermana");
+    </script>
+    <script>
+      const audio = document.getElementById("musica-fondo");
+      const boton = document.getElementById("btn-musica");
+      audio.onplay = () => boton.setAttribute("aria-pressed", "true");
+      audio.onpause = () => boton.setAttribute("aria-pressed", "false");
+      const sonar = () => audio.play().catch(() => {});
+      boton.onclick = () => (audio.paused ? sonar() : audio.pause());
+
+      for (let i = 0; i < 90; i++) {
+        const e = document.createElement("span");
+        const t = 1 + Math.random() * 2.5 + "px";
+        e.style.cssText = `left:${Math.random() * 100}vw;top:${Math.random() * 100}vh;width:${t};height:${t};animation-duration:${1 + Math.random() * 3}s`;
+        document.getElementById("cielo").appendChild(e);
+      }
+
+      function chispas(x, y, n) {
+        for (let i = 0; i < n; i++) {
+          const c = document.createElement("span");
+          c.className = "chispa";
+          c.textContent = i % 3 ? "✦" : "♥";
+          c.style.left = x + "px";
+          c.style.top = y + "px";
+          c.style.setProperty("--x", (Math.random() - 0.5) * 260 + "px");
+          c.style.setProperty("--y", (Math.random() - 0.5) * 260 + "px");
+          document.body.appendChild(c);
+          setTimeout(() => c.remove(), 1000);
+        }
+      }
+
+      document.getElementById("btn-sello").onclick = () => {
+        chispas(innerWidth / 2, innerHeight / 2, 40);
+        document.getElementById("apertura").classList.add("fuera");
+        sonar();
+      };
+      document.addEventListener("click", (e) => {
+        if (e.clientX && !e.target.closest("button, a"))
+          chispas(e.clientX, e.clientY, 8);
+      });
+
+      // Cada párrafo aparece al llegar a él
+      if ("IntersectionObserver" in window) {
+        const ver = new IntersectionObserver((lista) =>
+          lista.forEach((x) => {
+            if (x.isIntersecting) x.target.classList.remove("oculto");
+          }),
+        );
+        document.querySelectorAll(".texto-carta p").forEach((p) => {
+          p.classList.add("oculto");
+          ver.observe(p);
+        });
+      }
+    </script>
+  </body>
+</html>
